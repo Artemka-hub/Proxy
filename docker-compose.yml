@@ -1,0 +1,9 @@
+services:
+  mtg:
+    image: nineseconds/mtg:2
+    restart: unless-stopped
+    ports:
+      - "443:443"
+    volumes:
+      - ./mtg-config.toml:/config.toml:ro
+    command: ["run", "/config.toml"]
